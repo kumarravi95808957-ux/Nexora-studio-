@@ -3,7 +3,6 @@ name: Build NEXORA STUDIO Android App
 on:
   push:
     branches: [ main, master ]
-    tags: [ 'v*' ]
   workflow_dispatch:
 
 jobs:
@@ -46,7 +45,7 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Verify APK Output
+      - name: Prepare APK
         run: |
           ls -lh android/app/build/outputs/apk/debug/app-debug.apk
           cp android/app/build/outputs/apk/debug/app-debug.apk NEXORA-STUDIO-debug.apk
@@ -57,28 +56,3 @@ jobs:
           name: NEXORA-STUDIO-Android-APK
           path: NEXORA-STUDIO-debug.apk
           if-no-files-found: error
-
-      - name: Build Signed Release APK & AAB (Optional — when Keystore Secrets exist)
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
-        working-directory: android
-        env:
-          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          echo "$KEYSTORE_B64" | base64 --decode > app/release.keystore
-          ./gradlew assembleRelease bundleRelease \
-            -Pandroid.injected.signing.store.file="$(pwd)/app/release.keystore" \
-            -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
-            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$KEY_PASS"
-
-      - name: Upload Release APK & AAB (If Built)
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: NEXORA-STUDIO-Release-Signed
-          path: |
-            android/app/build/outputs/apk/release/*.apk
-            android/app/build/outputs/bundle/release/*.aab
