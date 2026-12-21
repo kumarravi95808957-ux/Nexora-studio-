@@ -1,0 +1,15 @@
+{
+  "appId": "com.nexorastudio.editor",
+  "appName": "NEXORA STUDIO",
+  "webDir": "www",
+  "backgroundColor": "#0C0D11",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

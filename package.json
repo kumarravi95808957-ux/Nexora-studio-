@@ -1,0 +1,19 @@
+{
+  "name": "nexora-studio",
+  "version": "2.1.0",
+  "description": "NEXORA STUDIO — Mobile Video & 3D Editor (Capacitor Android Build)",
+  "private": true,
+  "scripts": {
+    "cap:init": "npx cap add android",
+    "cap:configure": "node scripts/configure-android.js",
+    "cap:sync": "npx cap sync android",
+    "android:prepare": "npx cap add android || true && node scripts/configure-android.js && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
