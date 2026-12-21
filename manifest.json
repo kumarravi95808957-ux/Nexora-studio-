@@ -1,0 +1,10 @@
+{
+  "name": "NEXORA STUDIO",
+  "short_name": "NEXORA",
+  "description": "Professional Mobile Video & 3D Editor",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0C0D11",
+  "theme_color": "#8B5CF6"
+}
